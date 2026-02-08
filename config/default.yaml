@@ -1,0 +1,65 @@
+# Image-to-Image Generation Configuration
+# ==========================================
+# Default parameters for the img2img pipeline.
+# Override via CLI flags or by copying this file and modifying values.
+
+# Model Configuration
+model:
+  model_id: "stable-diffusion-v1-5/stable-diffusion-v1-5"
+  # Path to a local checkpoint file (.safetensors or .ckpt). Overrides model_id if set.
+  checkpoint_path: null
+  # Path to a separate VAE file. Uses the model's built-in VAE if null.
+  vae_path: null
+  dtype: "float16"  # float16 | float32 | bfloat16
+  device: "cuda"    # cuda | cpu | mps
+
+# Generation Parameters
+generation:
+  prompt: "a photograph of an astronaut riding a horse"
+  negative_prompt: "blurry, low quality, distorted"
+  width: 512
+  height: 512
+  num_inference_steps: 50
+  cfg_scale: 7.0
+  denoising_strength: 0.75  # 0.0 = no change, 1.0 = full generation from noise
+  seed: -1  # -1 for random seed
+  batch_size: 1
+  num_batches: 1
+  sampler: "euler_a"  # euler_a | euler | dpm++ 2m | ddim | lms
+
+# Input Mode Configuration
+# mode: 0 = img2img, 1 = inpaint, 2 = inpaint_upload_mask, 3 = batch
+input:
+  mode: 0
+  image_path: null       # Path to input image (modes 0, 1)
+  mask_path: null         # Path to mask image (mode 2 only)
+  resize_mode: 0          # 0 = just resize, 1 = crop and resize, 2 = resize and fill
+
+# Inpainting Parameters
+inpainting:
+  mask_blur: 4           # Gaussian blur radius for mask edges
+  inpainting_fill: 1     # 0 = fill (blur), 1 = original, 2 = latent noise, 3 = latent nothing
+  inpaint_full_res: true  # Process only the masked region at full resolution
+  inpaint_full_res_padding: 32  # Context padding around masked region (pixels)
+  mask_invert: false      # Invert the mask (regenerate unmasked areas instead)
+
+# Batch Processing Parameters
+batch:
+  input_dir: null         # Directory containing input images
+  output_dir: null        # Directory for output images (defaults to output/)
+  mask_dir: null          # Directory containing per-image masks (optional)
+  supported_formats:
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".webp"
+    - ".tif"
+    - ".tiff"
+
+# Output Configuration
+output:
+  dir: "output"
+  format: "png"           # png | jpg | webp
+  quality: 95             # JPEG/WebP quality (1-100)
+  save_metadata: true     # Embed generation parameters in output images
+  color_correction: false # Match output color distribution to input
